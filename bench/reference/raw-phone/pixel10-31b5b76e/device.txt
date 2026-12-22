@@ -1,0 +1,17 @@
+model=Pixel 10 soc=Tensor G5 mfr=Google android=17 kernel=6.6.127-android15-8-gd00dbafe5604-ab16030312-4k nproc=8
+cpu0 max_khz=2246000
+cpu1 max_khz=2246000
+cpu2 max_khz=3052000
+cpu3 max_khz=3052000
+cpu4 max_khz=3052000
+cpu5 max_khz=3052000
+cpu6 max_khz=3052000
+cpu7 max_khz=3782000
+      2 CPU part	: 0xd80
+      1 CPU part	: 0xd82
+      5 CPU part	: 0xd87
+      8 Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp wfxt
+MemTotal:       11840768 kB
+MemFree:         1030300 kB
+MemAvailable:    5637784 kB
+pin_1t: cpu7 (max 3782000 kHz)

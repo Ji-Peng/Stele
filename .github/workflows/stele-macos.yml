@@ -1,0 +1,69 @@
+# Manual pre-check on GitHub-hosted Apple Silicon macOS runners. Build, full test suite,
+# and a short benchmark smoke run (12 MP crop, non-ZK and ZK). 
+name: stele-macos
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "macOS runner label (Apple Silicon)"
+        default: "macos-15"
+      bench:
+        description: "Run the Stele benchmark smoke test (1 = yes)"
+        default: "1"
+      tests:
+        description: "Run the Stele test suite (1 = yes)"
+        default: "1"
+      kernel_cfgs:
+        description: "Extra kernel_bench runs: space-separated items of comma-separated K=V settings"
+        default: ""
+jobs:
+  stele:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Machine
+        run: |
+          uname -a; sysctl -n machdep.cpu.brand_string; sysctl hw.perflevel0.physicalcpu hw.perflevel1.physicalcpu hw.memsize || true
+          sysctl -a | grep -E "hw.optional.arm.FEAT_(SHA3|AES|PMULL|SHA256|SHA512|SME|SVE)" || true
+          rustc -Vv
+      - name: Build
+        run: cargo build --release --locked
+      - name: Kernel micro-benchmarks
+        run: |
+          ./target/release/kernel_bench
+          KB_SECTIONS=mac STELE_NTT_MAC=kara ./target/release/kernel_bench
+          for cfg in ${{ inputs.kernel_cfgs }}; do echo "== kernel_bench [$cfg] =="; env ${cfg//,/ } ./target/release/kernel_bench; done
+      - name: Test
+        if: inputs.tests == '1'
+        run: cargo test --release --locked -- --test-threads=4
+      - name: FEAT_SHA3 Keccak and NEON kernels (verbose)
+        if: inputs.tests == '1'
+        run: |
+          cargo test --release --locked --lib -- --nocapture --test-threads=1 \
+            keccak_sha3_x2_matches_portable shake256_tree_hash direct_bridge_matches_schoolbook \
+            commit_bits_matches_commit_exact simd_mac_small_matches_lazy packed_lift_kernel \
+            dotprod_projection golden 2>&1 | tail -40
+      - name: Bench smoke
+        if: inputs.bench == '1'
+        run: |
+          for zk in 0 1; do
+            E2E_EDIT=crop E2E_PROFILE=hc12mp E2E_ZK=$zk BENCH_REPS=2 /usr/bin/time -l ./target/release/compress_bench 2>&1 | tail -25
+          done
+          # Same-binary comparisons (12 MP crop and blur): default kernels and pool policy, the
+          # portable lift/projection/sum-check paths, the static pool split, the NTT-domain
+          # products and scalar challenge multiply in place of the CRT and NEON kernels, and the
+          # Karatsuba slot accumulator. The non-ZK proof digests must agree across all of them.
+          for cfg in "CFG=default" "STELE_LIFT_PACKED=0 STELE_JL_DOTPROD=0 STELE_SC1_PAIR_TABLES=0" "STELE_POOL_DYNAMIC=0 STELE_POOL_OVERSPLIT=1" "STELE_SMALL_CRT2=0 STELE_CHAL_MAC_NEON=0" "STELE_NTT_MAC=kara"; do
+            for ed in crop blur; do
+              for zk in 0 1; do
+                echo "== ab $ed zk=$zk [$cfg] =="
+                env $cfg STELE_BENCH_DIGEST=1 BENCH_COMMIT_REPS=0 E2E_EDIT=$ed E2E_PROFILE=hc12mp E2E_ZK=$zk BENCH_REPS=3 \
+                  ./target/release/compress_bench 2>&1 | grep -E "^(crop|blur|edit),|PROOF_DIGEST|VK_VERIFY_1T_MEDIAN|FOLD1_PROVE_MEDIAN|panicked"
+              done
+            done
+          done

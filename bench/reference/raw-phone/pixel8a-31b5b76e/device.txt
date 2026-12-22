@@ -1,0 +1,18 @@
+model=Pixel 8a soc=Tensor G3 mfr=Google android=17 kernel=6.1.157-android14-11-gbd23337e42e7-ab14791245 nproc=9
+cpu0 max_khz=1704000
+cpu1 max_khz=1704000
+cpu2 max_khz=1704000
+cpu3 max_khz=1704000
+cpu4 max_khz=2367000
+cpu5 max_khz=2367000
+cpu6 max_khz=2367000
+cpu7 max_khz=2367000
+cpu8 max_khz=2914000
+      4 CPU part	: 0xd46
+      4 CPU part	: 0xd4d
+      1 CPU part	: 0xd4e
+      9 Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bti
+MemTotal:        7754800 kB
+MemFree:          733112 kB
+MemAvailable:    3920432 kB
+pin_1t: cpu8 (max 2914000 kHz)

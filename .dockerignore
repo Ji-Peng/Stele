@@ -1,0 +1,14 @@
+.git
+target
+results
+bench/*
+!bench/reference
+baselines/results
+baselines/*cluster*
+baselines/*arm.sh
+baselines/*board*
+*.tar.gz
+*.tgz
+__pycache__
+*.pyc
+.DS_Store

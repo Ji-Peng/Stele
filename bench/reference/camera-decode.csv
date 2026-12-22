@@ -1,0 +1,7 @@
+mp,w,h,jpeg_bytes,quality,threads,median_s,cycles,instructions,ipc,peak_rss_kb,decoder
+12,4000,3000,5483319,90,1,0.72,796185315,581004813,0.73,1444,libjpeg-turbo-3.0.4-islow
+12,4000,3000,5483641,90,2,0.3774,NA,NA,NA,NA,libjpeg-turbo-3.0.4-islow-restart-bands
+12,4000,3000,5483641,90,4,0.2087,NA,NA,NA,46964,libjpeg-turbo-3.0.4-islow-restart-bands
+30,6000,5000,13701097,90,1,1.82,2005406814,1443745275,0.72,1392,libjpeg-turbo-3.0.4-islow
+30,6000,5000,13701656,90,2,0.9480,NA,NA,NA,NA,libjpeg-turbo-3.0.4-islow-restart-bands
+30,6000,5000,13701656,90,4,0.5110,NA,NA,NA,115972,libjpeg-turbo-3.0.4-islow-restart-bands

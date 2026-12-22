@@ -1,0 +1,37 @@
+# Linux continuous integration for Stele artifact hygiene, build, lint, and archive checks.
+name: stele-ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned Rust toolchain
+        run: |
+          TOOLCHAIN="$(sed -n 's/^channel *= *"\([^"]*\)"/\1/p' rust-toolchain.toml)"
+          rustup toolchain install "$TOOLCHAIN" --profile minimal --component clippy
+          rustc -Vv
+          cargo -V
+
+      - name: Cargo check (offline, locked)
+        run: cargo check --all-targets --locked
+
+      - name: Cargo clippy (offline, locked)
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Shell and Python syntax checks
+        run: |
+          bash -n scripts/artifact/*.sh tools/*.sh baselines/*/reproduce.sh baselines/camera_lib.sh
+          python3 -m py_compile scripts/artifact/*.py tools/*.py tools/lattice_estimator/*.py baselines/*.py baselines/c2pa-stock/*.py
+
+      - name: Verify public C2PA capture digests
+        run: (cd corpus/real && sha256sum -c ../real.sha256)
+
+      - name: Double-blind archive dry-run and deny-list scan
+        run: bash scripts/artifact/make-archive.sh --dry-run

@@ -1,0 +1,15 @@
+tier,host,zk,edit,edit_profile,w,h,threads,reps,prove_s,verify_s,verify_vk_1t_s,proof_bytes,peak_rss_gib,runs,log
+avx512-2c7558fa,epyc9755,1,blur,hc_boxblur_12mp_zk,4000,3000,16,5,0.4425,0.1086,0.7440,296248,0.463,1,compress_12mp_blur_zk_avx512
+avx512-2c7558fa,epyc9755,1,crop,hc_crop_12mp_zk,4000,3000,16,5,0.2019,0.0469,0.2608,286064,0.151,1,compress_12mp_crop_zk_avx512
+avx512-2c7558fa,epyc9755,1,crop_redact,hc_crop_redact_12mp_zk,4000,3000,16,5,0.1769,0.0496,0.2713,286064,0.158,1,compress_12mp_crop_redact_zk_avx512
+avx512-2c7558fa,epyc9755,1,downscale2x,hc_downscale2x_12mp_zk,4000,3000,16,5,0.2979,0.0658,0.3927,295176,0.189,1,compress_12mp_downscale2x_zk_avx512
+avx512-2c7558fa,epyc9755,1,gray,hc_grayscale_12mp_zk,4000,3000,16,5,0.4211,0.0854,0.5412,296152,0.273,1,compress_12mp_gray_zk_avx512
+avx512-2c7558fa,epyc9755,1,redact,hc_redact_12mp_zk,4000,3000,16,5,0.2066,0.0628,0.3809,286064,0.206,1,compress_12mp_redact_zk_avx512
+avx512-2c7558fa,epyc9755,1,resize,hc_resize_1080p_12mp_zk,4000,3000,16,5,0.5122,0.0939,0.6109,296504,0.286,1,compress_12mp_resize_zk_avx512
+avx512-2c7558fa,epyc9755,1,blur,hc_boxblur_30mp_zk,6000,5000,16,5,0.8215,0.1713,1.3083,297128,1.095,1,compress_30mp_blur_zk_avx512
+avx512-2c7558fa,epyc9755,1,crop,hc_crop_30mp_zk,6000,5000,16,5,0.2622,0.0641,0.4021,286568,0.365,1,compress_30mp_crop_zk_avx512
+avx512-2c7558fa,epyc9755,1,crop_redact,hc_crop_redact_30mp_zk,6000,5000,16,5,0.2373,0.0715,0.4226,286568,0.378,1,compress_30mp_crop_redact_zk_avx512
+avx512-2c7558fa,epyc9755,1,downscale2x,hc_downscale2x_30mp_zk,6000,5000,16,5,0.4200,0.0952,0.5982,295936,0.407,1,compress_30mp_downscale2x_zk_avx512
+avx512-2c7558fa,epyc9755,1,gray,hc_grayscale_30mp_zk,6000,5000,16,5,0.6712,0.1203,0.8338,296752,0.517,1,compress_30mp_gray_zk_avx512
+avx512-2c7558fa,epyc9755,1,redact,hc_redact_30mp_zk,6000,5000,16,5,0.3306,0.0988,0.6996,286568,0.503,1,compress_30mp_redact_zk_avx512
+avx512-2c7558fa,epyc9755,1,resize,hc_resize_1080p_30mp_zk,6000,5000,16,5,0.6231,0.1047,0.7155,297008,0.438,1,compress_30mp_resize_zk_avx512

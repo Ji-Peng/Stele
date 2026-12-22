@@ -1,0 +1,9 @@
+/target
+/bench/results/
+/baselines/results/
+/results/
+/*.tar.gz
+/*.tgz
+__pycache__/
+*.pyc
+.DS_Store
